@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Backend Node.js che serve anche il frontend React buildato
+  web:
+    build: .
+    ports:
+      - "${PORT:-5001}:${PORT:-5001}"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - BOT_URL=${BOT_URL:-http://bot:8245/request}
+      - PASSWORD=${STATS_PASSWORD}
+    depends_on:
+      - bot
+    restart: always
+
+  # Bot Telegram Python
+  bot:
+    build: ./TelegramBot
+    environment:
+      - PYTHONUNBUFFERED=1
+      - BOT_TOKEN=${BOT_TOKEN}
+      - CHAT_ID=${CHAT_ID}
+      - CHAT_ID2=${CHAT_ID2}
+    ports:
+      - "8245:8245"
+    restart: always
