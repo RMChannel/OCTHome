@@ -9,6 +9,8 @@
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
 ![License](https://img.shields.io/badge/license-All_Rights_Reserved-red)
 
+![Home Screen](images/home.png)
+
 **OCTHome** è l'applicazione web principale che funge da punto di riferimento in tempo reale per gli studenti e le squadre partecipanti alle semifinali e alle finali delle **Olimpiadi della Cultura e del Talento (OCT)**.
 
 Questa applicazione è stata progettata per centralizzare tutte le informazioni utili per le squadre, fornire aggiornamenti live durante le fasi cruciali della competizione e integrare un sistema di assistenza immediato per i partecipanti.
@@ -54,11 +56,27 @@ L'applicazione è strutturata per accompagnare le squadre nei due momenti salien
 *   **Sezioni Automatizzate:** I componenti React generano automaticamente blocchi "accordion" che mostrano le guide, il **Regolamento**, la **Programmazione con gli orari** in una timeline e link rapidi (es. per l'esercitazione o per la "Caccia al Tesoro" cittadina). 
 *   **Meteo Localizzato:** Viene fatto un fetch in tempo reale dalle API pubbliche per mostrare le previsioni meteo della specifica città.
 
+<p align="center">
+  <img src="images/semifinali/1.png" width="45%" />
+  <img src="images/semifinali/2.png" width="45%" />
+</p>
+
 **Finali (Tolfa):**
 *   **Hub Competitivo:** Questa sezione fa da raccoglitore per le diverse prove (es. "Parlateci di", "Prova Talento", "Battle"), organizzate in una griglia visiva e dinamica che permette di navigare istantaneamente verso i regolamenti e il materiale specifico.
 *   **Widget Meteo Interattivo:** Al caricamento, viene mostrata una sintesi del meteo odierno sulla città di Tolfa. Cliccando il widget, si apre un pop-up che espone le previsioni complete per l'intera durata dell'evento (23-26 Aprile).
 *   **Pagine Programma e Esplorazione:** Presenta sezioni che fungono da aggregatori (`/programmazione`, `/attivita-supplementari`) pensate per mostrare l'agenda giornaliera.
 *   **Google Maps Hub:** Come per le semifinali, sono integrati collegamenti alle mappe interattive API di Google (`/mappa` e `/mappa-luoghi`) per orientare i finalisti nei vari punti di interesse della città.
+
+<p align="center">
+  <img src="images/finali/1.png" width="30%" />
+  <img src="images/finali/2.png" width="30%" />
+  <img src="images/finali/3.png" width="30%" />
+</p>
+<p align="center">
+  <img src="images/finali/4.png" width="30%" />
+  <img src="images/finali/5.png" width="30%" />
+  <img src="images/finali/6.png" width="30%" />
+</p>
 
 ---
 
@@ -79,6 +97,8 @@ Le comunicazioni tra i due servizi avvengono sulla rete interna di Docker o Kube
 #### 🤖 Integrazione Telegram Bot
 
 Il nucleo per la gestione delle richieste in real-time è il modulo `TelegramBot`.
+
+![Assistenza Telegram](images/assistenza.png)
 
 *   **Flusso di Comunicazione:** Quando un utente compila il form di assistenza (Nome, Cognome, Email, Argomento, Messaggio) nel frontend, Node.js raccoglie il payload e lo invia via POST al container Python (utilizzando la variabile d'ambiente `BOT_URL`).
 *   **Gestione in Python:** Il bot in Flask riceve il JSON, lo formatta sfruttando la sintassi Markdown in un messaggio leggibile e utilizza le API ufficiali di Telegram (tramite la libreria `telebot`) per inoltrarlo istantaneamente a due differenti `CHAT_ID` amministrativi.
