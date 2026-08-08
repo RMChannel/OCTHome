@@ -102,7 +102,7 @@ function App() {
     <div className={`app-container ${isHome ? 'home-layout' : ''}`}>
       {content}
       <footer className="main-footer">
-        Made by <a href="https://github.com/RMChannel" target="_blank" rel="noopener noreferrer">Cito Roberto</a>
+        Made by <a href="https://github.com/roberto-cito" target="_blank" rel="noopener noreferrer">Cito Roberto</a>
       </footer>
     </div>
   );
